@@ -1,0 +1,29 @@
+# XcodeGen spec — GitHub Actions runs `xcodegen generate` from this file,
+# so you never need Xcode installed locally to get a working project.
+name: SchwabLoginApp
+options:
+  bundleIdPrefix: com.practice
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  SchwabLoginApp:
+    type: application
+    platform: iOS
+    sources:
+      - SchwabLoginApp
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.practice.SchwabLoginApp
+      INFOPLIST_FILE: SchwabLoginApp/Info.plist
+      SWIFT_VERSION: "5.0"
+      TARGETED_DEVICE_FAMILY: "1,2"
+  SchwabLoginUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - SchwabLoginUITests
+    dependencies:
+      - target: SchwabLoginApp
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.practice.SchwabLoginAppUITests
+      TEST_TARGET_NAME: SchwabLoginApp
+      SWIFT_VERSION: "5.0"
